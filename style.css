@@ -18,6 +18,10 @@
     fill: #90a4ae;
 }
 
+.country.target {
+    fill: #616161;
+}
+
 .country.correct {
     fill: #66bb6a;
 }

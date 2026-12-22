@@ -386,6 +386,7 @@ const recallBox = document.querySelector("#recall-box");
 const recallInput = document.querySelector("#recall-input");
 const recallBtn = document.querySelector("#recall-btn");
 const giveUpBtn = document.querySelector("#giveup-btn");
+const skipBtn = document.querySelector("#skip-btn");
 const recallMsg = document.querySelector("#recall-msg");
 
 let queue = [];
@@ -519,12 +520,14 @@ function beginRecall(names) {
     startTimer();
     svg.selectAll("path")
         .classed("correct", false)
+        .classed("target", d => names.includes(d.properties.NAME))
         .on("click", null);
 
     recallBox.classList.remove("hidden");
+    skipBtn.classList.add("hidden");
     recallInput.value = "";
     recallMsg.textContent = "";
-    promptEl.textContent = "Type the countries you remember, then press Enter.";
+    promptEl.textContent = "Recall the dark grey countries, then press Enter.";
     scoreEl.textContent = "Found: 0 / " + total;
     recallInput.focus();
 }
@@ -557,6 +560,7 @@ function submitRecall() {
     score++;
     svg.selectAll("path")
         .filter(f => f.properties.NAME === name)
+        .classed("target", false)
         .classed("correct", true);
 
     recallMsg.textContent = "Correct: " + name;
@@ -568,13 +572,111 @@ function submitRecall() {
 }
 
 function finishRecall() {
-    missed = [...queue];
+    if(mode === "identify") {
+        if(currentTarget !== null) {
+            missed.push(currentTarget);
+        }
+        missed = missed.concat(queue);
+    } else {
+        missed = [...queue];
+    }
     showResults();
+}
+
+function showNextIdentify() {
+    if(queue.length === 0) {
+        currentTarget = null;
+        showResults();
+        return;
+    }
+
+    currentTarget = queue.pop();
+    svg.selectAll("path")
+        .classed("target", d => d.properties.NAME === currentTarget);
+    scoreEl.textContent = "Named: " + score + " / " + total;
+    recallInput.focus();
+}
+
+function beginIdentify(names) {
+    queue = shuffleArray(names);
+    total = names.length;
+    score = 0;
+    missed = [];
+    correctNames = [];
+    acceptingClicks = false;
+
+    startTimer();
+    svg.selectAll("path")
+        .classed("correct", false)
+        .classed("reveal", false)
+        .classed("target", false)
+        .on("click", null);
+    
+    recallBox.classList.remove("hidden");
+    skipBtn.classList.remove("hidden");
+    recallInput.value = "";
+    recallMsg.textContent = "";
+    promptEl.textContent = "Name the highlighted country, then press Enter.";
+    showNextIdentify();
+}
+
+function submitIdentify() {
+    if(recallInput.value.trim() === "") {
+        return;
+    }
+
+    const name = findCountryName(recallInput.value);
+    recallInput.value = "";
+
+    if(name===null) {
+        recallMsg.textContent = "Not recognised. Check the spelling.";
+        return;
+    }
+    
+    if(name !== currentTarget) {
+        recallMsg.textContent = "That's not it. Try again, or press Skip.";
+        return;
+    }
+
+    score++;
+    correctNames.push(name);
+    svg.selectAll("path")
+        .filter(f => f.properties.NAME === name)
+        .classed("correct", true)
+        .classed("target", false);
+
+    recallMsg.textContent = "Correct: " + name;
+    showNextIdentify();
+}
+
+function skipIdentify() {
+    if(currentTarget === null) {
+        return;
+    }
+
+    missed.push(currentTarget);
+    svg.selectAll("path")
+        .filter(f => f.properties.NAME === currentTarget)
+        .classed("target", false)
+        .classed("reveal", true);
+
+    recallMsg.textContent = "Skipped: it was " + currentTarget;
+    showNextIdentify();
+}
+
+function submitAnswer() {
+    if(mode === "identify") {
+        submitIdentify();
+    } else {
+        submitRecall();
+    }
 }
 
 function beginRound(names) {
     if(mode === "recall") {
         beginRecall(names);
+    } else if(mode === "identify") {
+        beginIdentify(names);
     } else {
         beginQuestions(names);
     }
@@ -588,7 +690,10 @@ function showResults() {
     let text = "You got " + score + " out of " + total + " right.";
     if(mode === "recall") {
         text = "You recalled " + score + " out of " + total + " countries.";
+    } else if(mode === "identify") {
+        text = "You named " + score + " out of " + total + " countries."; 
     }
+
     text += " Time: " + formatTime(getElapsedSeconds()) + ".";
     if(missed.length > 0) {
         text += " Missed: " + missed.join(", ");
@@ -615,11 +720,22 @@ function restart() {
     setupScreen.classList.remove("hidden");
 }
 
+function isTarget(name) {
+    if(mode === "recall") {
+        return queue.includes(name);
+    }
+    if(mode === "identify") {
+        return name === currentTarget;
+    }
+    return false;
+}
+
 function redrawQuizMap() {
     drawMap(currentVisible);
     svg.selectAll("path")
         .on("click", handleClick)
-        .classed("correct", d => correctNames.includes(d.properties.NAME));
+        .classed("correct", d => correctNames.includes(d.properties.NAME))
+        .classed("target", d => mode === "recall" && queue.includes(d.properties.NAME));
 }
 
 window.addEventListener("resize", () => {
@@ -658,13 +774,14 @@ startBtn.addEventListener("click", startQuiz);
 restartBtn.addEventListener("click", restart);
 exitBtn.addEventListener("click", exitQuiz);
 
-recallBtn.addEventListener("click", submitRecall);
+recallBtn.addEventListener("click", submitAnswer);
 recallInput.addEventListener("keydown", event => {
     if(event.key === "Enter") {
-        submitRecall();
+        submitAnswer();
     }
 });
 giveUpBtn.addEventListener("click", finishRecall);
+skipBtn.addEventListener("click", skipIdentify);
 
 d3.json("countries.geojson").then(data => {
     data.features.forEach(clampLongitudes);

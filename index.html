@@ -25,6 +25,7 @@
         <div id="mode-box">
             <label><input type="radio" name="mode" value="click" checked> Click the country</label>
             <label><input type="radio" name="mode" value="recall"> Type the names (recall)</label>
+            <label><input type="radio" name="mode" value="identify"> Name the highlighted country</label>
         </div>
         <button id="start-btn">Start quiz</button>
     </section>
@@ -38,6 +39,7 @@
             <input type="text" id="recall-input" placeholder="Type a country and press Enter" autocomplete="off">
             <button id="recall-btn">Enter</button>
             <button id="giveup-btn">Give up</button>
+            <button id="skip-btn" class="hidden">Skip</button>
             <p id="recall-msg"></p>
         </div>
         <svg id="map"></svg>
