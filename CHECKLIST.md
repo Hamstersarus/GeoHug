@@ -169,3 +169,34 @@ A map-quiz website: the user enters the countries they want to be quized on, the
 - [ ] Test: typing a country colours it, aliases work, a duplicate and an unlisted country show messages, clicking the map does not score, Give up lists the missed ones, Retry reuses recall mode, and click mode still works
 
 - [ ] Commit and push
+
+## Step 11: UI (playful and colourful)
+
+Style: playful and colourful. Setup as one centred card in numbered steps. Quiz screen and results screen come first.
+
+### 11a. Global look
+- [ ] Add the Fredoka font links to the `<head>` in `index.html`
+- [ ] Replace `style.css` with the new version: colour variables, soft gradient background, chunky buttons, styled inputs
+- [ ] Change `.hidden` to `display: none !important`, so grid and flex screens still hide properly
+
+### 11b. Quiz screen layout
+- [ ] Top bar: Exit button, the prompt in the middle, score and timer as pills (pure CSS, using a grid on `#quiz-screen`)
+- [ ] The recall box sits in its own row under the top bar
+- [ ] The map fills the rest of the screen in a rounded ocean panel (`#map` height 100%)
+- [ ] New map colours: lavender land, grey target, mint correct, red wrong, yellow reveal
+- [ ] Phone layout: the prompt moves to its own row below the Exit button, score and timer
+- [ ] Test: click, recall and identify modes, a window resize, and a phone-width window
+
+### 11c. Results screen
+- [ ] Put the results in a centred card with a big score, the time, and the missed countries as a list
+- [ ] Style the Retry and Restart buttons
+
+### 11d. Setup screen
+- [ ] One centred card with numbered steps: 1 Pick countries, 2 Choose a mode, 3 Start
+- [ ] Country list as chips with a small x, inside a scrollable box
+- [ ] Mode picker as three clickable cards instead of plain radio buttons
+
+### 11e. Polish
+- [ ] Progress bar during the quiz
+- [ ] Phone check on every screen
+- [ ] Commit and push
