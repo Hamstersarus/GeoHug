@@ -193,7 +193,8 @@ function renderList() {
         li.textContent = name + " ";
 
         const removeBtn = document.createElement("button");
-        removeBtn.textContent = "Remove";
+        removeBtn.textContent = "x";
+        removeBtn.setAttribute("aria-label", "Remove " + name);
         removeBtn.addEventListener("click", () => {
             selected = selected.filter(n => n !== name);
             renderList();

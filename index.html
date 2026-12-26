@@ -14,22 +14,58 @@
 
     <section id="setup-screen">
         <h1>GeoHug</h1>
-        <div id="preset-box">
-            <select id="preset-select"></select>
-            <button id="preset-add-btn">Add to list</button>
-            <button id="preset-replace-btn">Replace list</button>
-            <button id="clear-btn">Clear list</button>
+        <p class="tagline">Study the map. Test your recall.</p>
+
+        <div class="card">
+            <h2><span class="step">1</span> Pick your countries</h2>
+
+            <div id="preset-box">
+                <select id="preset-select"></select>
+                <div class="btn-row">
+                    <button id="preset-add-btn">Add to list</button>
+                    <button id="preset-replace-btn">Replace list</button>
+                    <button id="clear-btn">Clear list</button>
+                </div>
+            </div>
+
+            <div class="add-row">
+                <input type="text" id="country-input" placeholder="Or type a country" list="country-options">
+                <datalist id="country-options"></datalist>
+                <button id="add-btn">Add</button>
+            </div>
+
+            <p id="error-msg"></p>
+            <ul id="country-list"></ul>
         </div>
-        <input type="text" id="country-input" placeholder="Enter a country" list="country-options">
-        <datalist id="country-options"></datalist>
-        <button id="add-btn">Add</button>
-        <p id="error-msg"></p>
-        <ul id="country-list"></ul>
-        <div id="mode-box">
-            <label><input type="radio" name="mode" value="click" checked> Click the country</label>
-            <label><input type="radio" name="mode" value="recall"> Type the names (recall)</label>
-            <label><input type="radio" name="mode" value="identify"> Name the highlighted country</label>
+
+        <div class="card">
+            <h2><span class="step">2</span> Choose a mode</h2>
+
+            <div id="mode-box">
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="click" checked>
+                    <span class="mode-body">
+                        <span class="mode-title">Click the country</span>
+                        <span class="mode-desc">We name a country, you click it on the map</span>
+                    </span>
+                </label>
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="recall">
+                    <span class="mode-body">
+                        <span class="mode-title">Type the names (recall)</span>
+                        <span class="mode-desc">Every country on your list is dark grey. Type as many as you can remember.</span>
+                    </span>
+                </label>
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="identify">
+                    <span class="mode-body">
+                        <span class="mode-title">Name the highlighted country</span>
+                        <span class="mode-desc">One country lights up at a time. Type its name to move on.</span>
+                    </span>
+                </label>
+            </div>
         </div>
+
         <button id="start-btn">Start quiz</button>
     </section>
 
