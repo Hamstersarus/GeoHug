@@ -33,3 +33,94 @@ body {
     color: var(--ink);
     background: var(--bg);
 }
+
+button {
+    height: 46px;
+    padding: 0 20px;
+    font: 700 15px var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+button:hover {
+    color: #fff;
+    background: var(--ink);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent-soft);
+    outline-offset: 2px;
+}
+
+#preset-add-btn,
+#recall-btn,
+#start-btn {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+#preset-add-btn:hover,
+#recall-btn:hover,
+#start-btn:hover,
+#retry-btn:hover {
+    background: #123bb5;
+    border-color: #123bb5;
+}
+
+#clear-btn,
+#exit-btn {
+    padding: 0 4px;
+    color: var(--ink-2);
+    background: none;
+    border-color: transparent;
+}
+
+#clear-btn {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+#clear-btn:hover,
+#exit-btn:hover {
+    color: var(--ink);
+    background: none;
+}
+
+#exit-btn {
+    font: 500 13px var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#exit-btn::before {
+    content: "\2190 ";
+}
+
+input[type="text"],
+select {
+    height: 46px;
+    padding: 0 14px;
+    font: 500 16px var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+}
+
+#country-input {
+    padding-left: 0;
+    background: transparent;
+    border-width: 0 0 2px;
+}
+
+::placeholder {
+    color: var(--ink-3);
+}
